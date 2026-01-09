@@ -1,0 +1,62 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4 text-center">Barcos</h2>
+
+  <div class="row g-4">
+
+    @for (ship of barcos; track ship.id) {
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+
+          <div class="card-body">
+
+            <h4 class="card-title">{{ ship.name }}</h4>
+            <h6 class="text-muted">{{ ship.roman_name }}</h6>
+
+            <p class="mt-2">
+              <strong>Tipo:</strong> {{ ship.type }} <br>
+              <strong>Descripción:</strong> {{ ship.description || 'Sin descripción' }}
+            </p>
+
+            <hr>
+
+            <p>
+              <strong>Tripulación:</strong> {{ ship.crew.name }} <br>
+              <strong>Estado:</strong> {{ ship.crew.status }} <br>
+              <strong>Miembros:</strong> {{ ship.crew.number }} <br>
+              <strong>Yonko:</strong> {{ ship.crew.is_yonko ? 'Sí' : 'No' }}
+            </p>
+
+            <hr>
+
+            <h5 class="mt-3">Capitán</h5>
+            <p>
+              <strong>Nombre:</strong> {{ ship.character_captain.name }} <br>
+              <strong>Trabajo:</strong> {{ ship.character_captain.job }} <br>
+              <strong>Edad:</strong> {{ ship.character_captain.age }} <br>
+              <strong>Recompensa:</strong> {{ ship.character_captain.bounty }}
+            </p>
+
+            @if (ship.character_captain.Fruta) {
+              <hr>
+              <h6>Fruta del Diablo</h6>
+
+              <img
+                [src]="ship.character_captain.Fruta.filename"
+                alt="Fruta"
+                class="img-fluid mb-2"
+              >
+
+              <p>
+                <strong>{{ ship.character_captain.Fruta.name }}</strong><br>
+                {{ ship.character_captain.Fruta.description }}
+              </p>
+            }
+
+          </div>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<section class="container py-4">
+  <h2 class="text-black mb-3">Listado de Capítulos</h2>
+
+  <div class="table-responsive" style="max-height: 450px; overflow-y: auto;">
+    <table class="table table-hover table-striped table-dark align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nº Capítulo</th>
+          <th>Título Capítulo</th>
+          <th>Descripción</th>
+          <th>ID Tomo</th>
+          <th>Nº Tomo</th>
+          <th>Título Tomo</th>
+          <th>Fecha JP</th>
+          <th>Fecha FR</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (capitulo of capitulos; track capitulo.id) {
+          <tr>
+            <td>{{ capitulo.id }}</td>
+            <td>{{ capitulo.chapter_number }}</td>
+            <td>{{ capitulo.title }}</td>
+            <td>{{ capitulo.description }}</td>
+
+            <!-- DATOS DEL TOMO -->
+            <td>{{ capitulo.tome.id }}</td>
+            <td>{{ capitulo.tome.tome_number }}</td>
+            <td>{{ capitulo.tome.title }}</td>
+            <td>{{ capitulo.tome.tome_japan_date_publish }}</td>
+            <td>{{ capitulo.tome.tome_french_date_publish }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

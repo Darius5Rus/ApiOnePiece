@@ -1,0 +1,29 @@
+<section class="container py-4">
+  <h2 class="text-black mb-3 fw-bold">Listado de Frutas</h2>
+
+  <div class="table-responsive" style="max-height: 450px; overflow-y: auto;">
+    <table class="table table-hover table-striped table-dark mb-0 mt-1">
+      <thead class="sticky-top">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Nombre Romano</th>
+          <th>Tipo</th>
+          <th>Imagen</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (fruta of frutas; track fruta.id) {
+          <tr>
+            <td>{{ fruta.id }}</td>
+            <td>{{ fruta.name }}</td>
+            <td>{{ fruta.roman_name }}</td>
+            <td>{{ fruta.type }}</td>
+            <td> <img [src]="fruta.filename" alt="Imagen de fruta" width="60" class="img-fluid rounded"/> </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
